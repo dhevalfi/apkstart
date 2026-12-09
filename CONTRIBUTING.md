@@ -1,65 +1,91 @@
-# 贡献指南
+# Contributing to ApkStart
 
-欢迎提交 Issue 和 Pull Request。这个项目的原则是**壳层零依赖、行为可预测**，所以请先读一下下面的约定。
+Issues and pull requests are welcome. The project aims to keep the desktop shell lightweight, predictable, and easy to maintain.
 
-## 开发环境
+## Development environment
 
-- Windows 10/11 x64
-- Node.js ≥ 20
-- `npm install && npm start`
+- Windows 10 or Windows 11, x64
+- Node.js 20 or later
+- npm
 
-## 提交前自检
+Install dependencies and start the app:
 
-```powershell
-npm test          # 纯 Node 单元测试 + 引擎链路测试（不需要网络、不需要虚拟机）
-```
+~~~powershell
+npm install
+npm start
+~~~
 
-涉及界面改动时，建议再跑一次冒烟截图确认没有布局塌陷：
+The first run may download Android runtime components.
 
-```powershell
-electron . --smoke test\shot.png
-```
+## Checks before submitting
 
-## 代码约定
+Run the Node.js test suite:
 
-- **壳层不引入第三方运行时依赖**。`src/core/` 下的 ZIP / AXML / ARSC / PNG / ICO 解析都是手写的，
-  新增功能时优先考虑「能不能用 Node 内置模块写完」，避免为了小功能拉进一个大包。
-- 渲染层是原生 HTML/CSS/JS，不使用前端框架。
-- 与安卓侧交互一律走 `src/core/adb.js`，不要在各处直接拼 adb 命令。
-- 主进程与渲染进程之间只通过 `preload.js` 暴露的白名单通道通信，保持 `contextIsolation` 开启。
-- 注释与 UI 文案使用中文，标识符使用英文。
-- **界面本地化（i18n）**：源码里的界面文案继续写中文；英文译文集中放在 `src/i18n/en.json`，
-  key 就是中文原文。只翻译**显示层**，不要让译文参与逻辑判断：
-  - 新增/修改界面文案后运行 `npm run i18n:extract` 补齐 key，再填译文；
-  - `npm run i18n:check` 会校验缺失条目、占位符对应关系和词典格式，CI 也会跑；
-  - adb/emulator 命令、日志解析正则、包名、路径、配置键、IPC 通道**不要**放进词典；
-  - 带插值的文案用 `{name}` / `{0}` 占位符，译文里的占位符必须与原文一一对应；
-  - 语言设置默认 `auto`（中文系统中文，其它系统英文），老用户升级保持中文；
-  - 双语 UI 冒烟：`npm run test:ui:en`（需要 Electron 二进制，纯 Node 的 `npm test` 不跑）；
-  - 内置手册有中文和英文版本；更新时保持章节锚点一致。
-  - 既有消息 ID 与源文本词典共用同一语言状态，兼容规则见 [docs/I18N.md](docs/I18N.md)。
+~~~powershell
+npm test
+~~~
 
-## 测试约定
+For interface changes, also run the relevant UI checks:
 
-- 拿不到真实 APK 时测试会自动跳过 APK 解析部分；要覆盖这部分，设置环境变量指向任意 APK：
+~~~powershell
+npm run test:ui
+npm run test:ui:en
+npm run test:i18n:ui
+npm run i18n:check
+~~~
 
-```powershell
-$env:APKSTART_TEST_APK="C:\path\to\any.apk"; npm test
-```
+A screenshot smoke test can help catch layout regressions:
 
-- 不要在测试里访问外网。需要网络行为的测试请起本地 `http` 服务（参考 `test/engine-test.js`）。
+~~~powershell
+electron . --smoke test/shot.png
+~~~
 
-## 提交信息
+## Code and architecture guidelines
 
-使用 Conventional Commits 风格，例如：
+- Avoid adding third-party runtime dependencies to the desktop shell. Prefer Node.js built-in modules where practical.
+- The renderer uses native HTML, CSS, and JavaScript; do not introduce a frontend framework for a small feature.
+- Route Android-side operations through src/core/adb.js rather than assembling ADB commands throughout the codebase.
+- Communicate between the main and renderer processes only through the allowlisted APIs exposed by preload.js. Keep context isolation enabled.
+- Write new documentation and general-purpose code comments in English.
+- Preserve existing localization source keys. The source-text localization system currently uses Chinese UI strings as lookup keys for compatibility. Do not rename or translate those keys as part of an unrelated UI or documentation change.
+- Keep identifiers, configuration keys, IPC channel names, package names, file paths, command-line arguments, and log-parsing patterns stable unless a change specifically requires updating them.
 
-```
-feat(engine): 支持从自定义路径导入 qcow2 磁盘
-fix(axml): 修正属性表基址偏移
-docs: 补充 WHPX 开启说明
-```
+## Internationalization
 
-## 法律与边界
+The application supports multiple interface languages. When changing user-visible text:
 
-- 本项目不分发任何安卓系统镜像、QEMU 二进制或 Google 组件，全部由用户本机按需下载。
-- 请勿在仓库中提交商业 APK、破解工具或任何侵犯第三方版权的内容。
+- Keep the source-text keys and explicit message IDs stable.
+- Add or update translated strings in the appropriate files under src/i18n/ and src/locales/.
+- Preserve every interpolation placeholder, such as {name} or {0}.
+- Do not put ADB or emulator commands, package names, file paths, configuration keys, or IPC channel names in translation catalogs.
+- Run npm run i18n:check and the relevant language tests.
+- Keep the English and Chinese bundled manuals structurally aligned, including section anchors.
+
+See [docs/I18N.md](docs/I18N.md) for the catalog format and localization behavior.
+
+## Test guidelines
+
+- Tests should not depend on external network access. For network-related behavior, use a local HTTP server.
+- APK parsing tests can use the APKSTART_TEST_APK environment variable to point to a local APK:
+
+~~~powershell
+$env:APKSTART_TEST_APK="C:/path/to/sample.apk"
+npm test
+~~~
+
+- Add regression coverage for bug fixes and new behavior where practical.
+
+## Commit messages
+
+Use the Conventional Commits style, for example:
+
+~~~text
+feat(engine): support importing qcow2 images from a custom path
+fix(axml): correct the attribute table base offset
+docs: explain how to enable WHPX
+~~~
+
+## Legal and distribution boundaries
+
+- Do not commit Android system images, QEMU binaries, or Google components. ApkStart obtains these from their respective sources when required.
+- Do not submit commercial APKs, cracked tools, or material that infringes third-party copyrights.

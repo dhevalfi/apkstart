@@ -96,7 +96,7 @@ const SETTINGS_FILE = path.join(DATA_DIR, 'settings.json');
 const DEFAULT_SETTINGS = {
   // 界面语言：auto = 跟随系统；zh / en / ru / vi / es / pt / ja / ko = 固定。
   // 老用户升级时若配置里没有这个字段，会迁移成 zh（保持升级前的中文界面）。
-  uiLanguage: 'auto',
+  uiLanguage: 'en',
   // 首次语言选择引导是否已处理：全新安装为 false，UI 首次打开弹出选择卡后置 true。
   uiLanguageSelected: true,
   adbPath: '',
@@ -152,7 +152,7 @@ const DEFAULT_SETTINGS = {
     fastDns: true,
     // 系统语言：开机时由 emulator -prop 注入（guest 里 setprop 会被 SELinux 拒绝）。
     // 默认简体中文。设成 en-US 或 off 就回到镜像原生英文。
-    locale: 'zh-CN',
+    locale: 'en-US',
     // 中文输入法：随包带 AOSP 谷歌拼音输入法，开机后静默安装并启用。
     // 系统镜像只带 LatinIME（英文键盘），不装就打不了中文。
     chineseIme: true,
@@ -465,10 +465,10 @@ const store = {
     if (existing.uiLanguage === undefined) {
       s.uiLanguage = existing.language !== undefined
         ? (existing.language === 'pt-BR' ? 'pt' : existing.language === 'zh-CN' ? 'zh' : existing.language)
-        : freshInstall ? 'auto' : 'zh';
+        : 'en';
     }
     if (!VALID_LANGS.includes(s.uiLanguage)) {
-      s.uiLanguage = 'zh';
+      s.uiLanguage = 'en';
     }
     /**
      * 首次语言选择引导：全新安装且用户还没选过语言时置 false，UI 会在第一次

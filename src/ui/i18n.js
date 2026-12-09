@@ -1,8 +1,8 @@
 'use strict';
 
 window.i18n = {
-  locale: 'zh-CN',
-  preference: 'auto',
+  locale: 'en',
+  preference: 'en',
   messages: {},
   t(key, values = []) {
     const message = this.messages[key] ?? key;
