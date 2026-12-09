@@ -26,9 +26,9 @@ ApkStart is an independent, free, ad-free project. Some features may still be ex
 
 ## Language defaults
 
-The application interface defaults to **English**, and the Android guest system defaults to **English (United States)**. You can choose another interface language under **Settings → Interface Language** and change the Android system language in the runtime settings.
+The application interface defaults to **English**, and the Android guest system defaults to **English (United States)**. You can choose another interface language under **Settings → Interface Language** and change the Android system language in the runtime settings. Existing installations keep a previously saved language choice; select **English** there once if your current installation still opens in another language.
 
-The project includes translations for Simplified Chinese, English, Russian, Vietnamese, Spanish, Brazilian Portuguese, Japanese, and Korean. See [docs/I18N.md](docs/I18N.md) for details.
+The project includes translations for Simplified Chinese, English, Russian, Vietnamese, Spanish, Brazilian Portuguese, Japanese, and Korean. The main interface is translated; raw system output and some low-level diagnostic messages from underlying components may still appear in their original language. See [docs/I18N.md](docs/I18N.md) for details.
 
 ## Download
 
