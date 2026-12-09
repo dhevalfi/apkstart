@@ -1045,7 +1045,7 @@ function openManual(payload = {}) {
   } catch (e) {
     appLog(`manual open failed: ${e && e.message}`);
     // 手册打不开也不能影响修复流程：至少给个能点的在线地址
-    shell.openExternal('https://github.com/RoutineMiku/apkstart#readme').catch(() => {});
+    shell.openExternal('https://github.com/dhevalfi/apkstart#readme').catch(() => {});
   }
   return target;
 }

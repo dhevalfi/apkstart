@@ -4,8 +4,8 @@
 
 <p align="center"><img src="docs/images/logo.png" alt="ApkStart logo" width="160" /></p>
 
-[![CI](https://github.com/RoutineMiku/apkstart/actions/workflows/ci.yml/badge.svg)](https://github.com/RoutineMiku/apkstart/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/RoutineMiku/apkstart?include_prereleases&sort=semver)](https://github.com/RoutineMiku/apkstart/releases)
+[![CI](https://github.com/dhevalfi/apkstart/actions/workflows/ci.yml/badge.svg)](https://github.com/dhevalfi/apkstart/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/dhevalfi/apkstart?include_prereleases&sort=semver)](https://github.com/dhevalfi/apkstart/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D6.svg)](#)
 
@@ -26,16 +26,15 @@ ApkStart is an independent, free, ad-free project. Some features may still be ex
 
 ## Language defaults
 
-The application interface defaults to **English**, and the Android guest system defaults to **English (United States)**. You can choose another interface language under **Settings → Interface Language** and change the Android system language in the runtime settings.
+The application interface defaults to **English**, and the Android guest system defaults to **English (United States)**. You can choose another interface language under **Settings → Interface Language** and change the Android system language in the runtime settings. Existing installations keep a previously saved language choice; select **English** there once if your current installation still opens in another language.
 
-The project includes translations for Simplified Chinese, English, Russian, Vietnamese, Spanish, Brazilian Portuguese, Japanese, and Korean. See [docs/I18N.md](docs/I18N.md) for details.
+The project includes translations for Simplified Chinese, English, Russian, Vietnamese, Spanish, Brazilian Portuguese, Japanese, and Korean. The main interface is translated; raw system output and some low-level diagnostic messages from underlying components may still appear in their original language. See [docs/I18N.md](docs/I18N.md) for details.
 
 ## Download
 
-Prebuilt releases are published by the upstream project:
+**Releases for this English fork:** [dhevalfi/apkstart Releases](https://github.com/dhevalfi/apkstart/releases). This is where fork-specific builds will be published. The fork does not have its own release assets yet.
 
-- [GitHub Releases](https://github.com/RoutineMiku/apkstart/releases)
-- [Gitee Releases](https://gitee.com/daily-miku/apkstart/releases)
+**Original upstream releases:** [GitHub Releases](https://github.com/RoutineMiku/apkstart/releases) · [Gitee Releases](https://gitee.com/daily-miku/apkstart/releases). These are the original project's builds and do not include the English-default changes from this fork.
 
 Choose the package that best fits your needs:
 
