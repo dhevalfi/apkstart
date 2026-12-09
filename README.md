@@ -4,8 +4,8 @@
 
 <p align="center"><img src="docs/images/logo.png" alt="ApkStart logo" width="160" /></p>
 
-[![CI](https://github.com/RoutineMiku/apkstart/actions/workflows/ci.yml/badge.svg)](https://github.com/RoutineMiku/apkstart/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/RoutineMiku/apkstart?include_prereleases&sort=semver)](https://github.com/RoutineMiku/apkstart/releases)
+[![CI](https://github.com/dhevalfi/apkstart/actions/workflows/ci.yml/badge.svg)](https://github.com/dhevalfi/apkstart/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/dhevalfi/apkstart?include_prereleases&sort=semver)](https://github.com/dhevalfi/apkstart/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D6.svg)](#)
 
@@ -32,10 +32,9 @@ The project includes translations for Simplified Chinese, English, Russian, Viet
 
 ## Download
 
-Prebuilt releases are published by the upstream project:
+**Releases for this English fork:** [dhevalfi/apkstart Releases](https://github.com/dhevalfi/apkstart/releases). This is where fork-specific builds will be published. The fork does not have its own release assets yet.
 
-- [GitHub Releases](https://github.com/RoutineMiku/apkstart/releases)
-- [Gitee Releases](https://gitee.com/daily-miku/apkstart/releases)
+**Original upstream releases:** [GitHub Releases](https://github.com/RoutineMiku/apkstart/releases) · [Gitee Releases](https://gitee.com/daily-miku/apkstart/releases). These are the original project's builds and do not include the English-default changes from this fork.
 
 Choose the package that best fits your needs:
 
