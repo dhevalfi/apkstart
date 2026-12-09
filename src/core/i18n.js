@@ -62,7 +62,7 @@ for (const [locale, code] of [['en', 'en'], ['pt-BR', 'pt'], ['ru', 'ru']]) {
     if (/[\u4e00-\u9fff]/.test(source)) DICTS[code][source] = catalogs[locale][key];
   }
 }
-let lang = 'zh';
+let lang = 'en';
 let dict = {};
 let patterns = null;
 let literalKeys = null;
@@ -112,7 +112,7 @@ function resolveLanguage(setting, systemLanguages) {
 
 function setLanguage(next) {
   const n = normalizeLang(next);
-  lang = n || 'zh';
+  lang = n || 'en';
   dict = DICTS[lang] || {};
   patterns = null;
   literalKeys = null;
