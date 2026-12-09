@@ -20,7 +20,7 @@ const { URL } = require('url');
 const { cmpVer } = require('./version');
 const { t } = require('./i18n');
 
-const OWNER_GH = 'RoutineMiku';
+const OWNER_GH = 'dhevalfi';
 const OWNER_GITEE = 'daily-miku';
 const REPO = 'apkstart';
 
