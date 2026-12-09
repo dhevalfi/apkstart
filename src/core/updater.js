@@ -1,6 +1,6 @@
 'use strict';
 /**
- * 在线更新：从 GitHub Releases（RoutineMiku/apkstart）取最新版本，下载并原地替换。
+ * 在线更新：从 GitHub Releases（dhevalfi/apkstart）取最新版本，下载并原地替换。
  *
  * 三个形态都要照顾到：
  *   - 安装版（NSIS）：下载 `ApkStart-x.y.z-Setup.exe`，静默安装（/S）；
@@ -24,7 +24,7 @@ const { Sources } = require('./sources');
 const inc = require('./incremental');
 const { t } = require('./i18n');
 
-const OWNER = 'RoutineMiku';
+const OWNER = 'dhevalfi';
 const REPO = 'apkstart';
 
 /** PowerShell 单引号字符串：内部的 ' 要写成 '' */
@@ -76,7 +76,11 @@ class Updater {
     this.electronVersion = o.electronVersion || '';
     this.settings = typeof o.settings === 'function' ? o.settings : () => (o.settings || {});
     // settings() 给 sources 用：决定「走 GitHub 还是 Gitee」「有没有镜像前缀」
-    this.sources = new Sources(this.settings);
+    // Software updates must come from this fork so an upstream release cannot overwrite fork-specific changes.
+    // Runtime component downloads use their own source policy in provision.js.
+    this.sources = new Sources(() => ({
+      runtime: { ...(this.settings().runtime || {}), sourcePreference: 'github' },
+    }));
     this.latest = null;
     this._last = null;
   }
